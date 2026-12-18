@@ -17,7 +17,7 @@ export const normDate = (s: string): string | null => {
   return null;
 };
 export const parseAmount = (s: string): number | null => {
-  let t = s.trim(); if (!t) return null; const neg = /^\(.*\)$/.test(t) || t.startsWith('-'); t = t.replace(/[()$,\s-]/g, ''); const n = Number(t); return Number.isFinite(n) ? (neg ? -n : n) : null;
+  let t = s.trim(); if (!t) return null; const neg = /^\(.*\)$/.test(t) || /^[$£€]?\s*-/.test(t); t = t.replace(/[()$,\s-]/g, ''); const n = Number(t); return Number.isFinite(n) ? (neg ? -n : n) : null;
 };
 /** Accepts headers: date | description/memo/details | amount (or debit+credit columns). */
 export function parseBankCsv(text: string) {

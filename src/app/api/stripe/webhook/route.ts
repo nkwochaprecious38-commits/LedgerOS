@@ -1,24 +1,15 @@
 import { NextResponse } from 'next/server';
-import crypto from 'node:crypto';
 import { supabaseAdmin } from '@/lib/supabase/admin';
 import { plans } from '@/content/site';
+import { verifyStripeSignature } from '@/lib/stripe';
 
 export const runtime = 'nodejs';
-
-/** Verifies Stripe's signature (HMAC-SHA256 over `${timestamp}.${rawBody}`) without needing the Stripe SDK. */
-function verify(raw: string, header: string | null, secret: string, toleranceSec = 300) {
-  if (!header) return false;
-  const parts = Object.fromEntries(header.split(',').map((p) => { const i = p.indexOf('='); return [p.slice(0, i), p.slice(i + 1)]; }));
-  const t = Number(parts['t']); if (!t || Math.abs(Date.now() / 1000 - t) > toleranceSec) return false;
-  const expected = crypto.createHmac('sha256', secret).update(`${parts['t']}.${raw}`).digest('hex');
-  return header.split(',').filter((p) => p.startsWith('v1=')).some((p) => { const sig = p.slice(3); return sig.length === expected.length && crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expected)); });
-}
 
 export async function POST(req: Request) {
   const secret = process.env.STRIPE_WEBHOOK_SECRET;
   if (!secret) return NextResponse.json({ error: 'Webhook not configured' }, { status: 503 });
   const raw = await req.text();
-  if (!verify(raw, req.headers.get('stripe-signature'), secret)) return NextResponse.json({ error: 'Invalid signature' }, { status: 400 });
+  if (!verifyStripeSignature(raw, req.headers.get('stripe-signature'), secret)) return NextResponse.json({ error: 'Invalid signature' }, { status: 400 });
   const event = JSON.parse(raw); const o = event.data?.object ?? {}; const db = supabaseAdmin();
 
   try {

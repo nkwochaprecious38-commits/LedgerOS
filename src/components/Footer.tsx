@@ -8,26 +8,26 @@ const Twitter = ({ size = 16 }: { size?: number }) => <svg width={size} height={
 
 const L = ({ href, children }: { href: string; children: React.ReactNode }) => <li><Link href={href} className="text-[14px] text-ink-700 hover:text-purple-500">{children}</Link></li>;
 const H = ({ children }: { children: React.ReactNode }) => <div className="eyebrow mb-4 mt-0 uppercase">{children}</div>;
-const B = ({ children }: { children: React.ReactNode }) => <div className="mb-3 mt-6 text-[14px] font-semibold first:mt-0">{children}</div>;
+const B = ({ children }: { children: React.ReactNode }) => <div className="mb-3 text-[14px] font-semibold">{children}</div>;
 
 export default function Footer() {
   return (
     <footer>
       <div className="wrap overflow-hidden pt-20" aria-hidden>
-        <div className="display select-none text-center text-[clamp(8rem,34vw,32rem)] leading-[.8] text-green-500" style={{ transform: 'rotate(180deg)', fontStretch: '125%' }}>OS</div>
+        <div className="display select-none text-center text-[clamp(9rem,44vw,40rem)] leading-[.74] tracking-[-0.04em] text-green-500" style={{ transform: 'rotate(180deg)', fontStretch: '125%' }}>OS</div>
       </div>
       <CtaBlock title="ACCOUNT FOR WHAT’S NEXT" sub="Zero-day close starts with a better ledger." />
       <div className="wrap border-t border-line py-14">
         <div className="grid grid-cols-2 gap-8 md:grid-cols-3 lg:grid-cols-6">
           <div>
             <H>Product</H>
-            {navProduct.map((g) => (<div key={g.heading}><B>{g.heading}</B><ul className="space-y-2.5">{g.items.map(([s, n]) => <L key={s} href={`/product/${s}`}>{n}</L>)}</ul></div>))}
-            <B>Platform</B><ul className="space-y-2.5"><L href="/integrations">Integrations</L><L href="/pricing">Pricing</L></ul>
+            {navProduct.map((g) => (<div key={g.heading} className="mb-6"><B>{g.heading}</B><ul className="space-y-2.5">{g.items.map(([s, n]) => <L key={s} href={`/product/${s}`}>{n}</L>)}</ul></div>))}
+            <B>More</B><ul className="space-y-2.5"><L href="/integrations">Integrations</L><L href="/cpa-led-implementations">Implementation</L><L href="/pricing">Pricing</L></ul>
           </div>
           <div>
             <H>Solutions</H><B>By role</B>
             <ul className="space-y-2.5">{solutions.filter((s) => s.kind === 'role').map((s) => <L key={s.slug} href={`/solutions/${s.slug}`}>{s.name}</L>)}</ul>
-            <B>Vendor comparisons</B>
+            <div className="mt-6"><B>Vendor comparisons</B></div>
             <ul className="space-y-2.5">{compares.map((c) => <L key={c.slug} href={`/compare/${c.slug}`}>{c.name}</L>)}</ul>
           </div>
           <div>
@@ -52,7 +52,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="mt-16 flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
-          <Logo h={72} />
+          <Logo h={84} />
           <div className="text-[13px]">
             <div className="flex flex-wrap gap-x-4 gap-y-1 font-medium"><Link href="/terms-and-conditions">Terms of use</Link><Link href="/privacy-policy">Privacy Notice</Link><Link href="/cookie-policy">Cookie Policy</Link></div>
             <p className="mt-3 text-ink-500">© 2026 LedgerOS. “LedgerOS” and the LedgerOS logo are marks of the company.</p>

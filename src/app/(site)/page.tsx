@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { Carousel, AuraTabs } from '@/components/Interactive';
-import { DashboardMock, LogoStrip, StatsBand, IntegrationOrbit } from '@/components/visuals';
+import { DashboardMock, LogoStrip, StatsBand, IntegrationOrbit, WordStrip } from '@/components/visuals';
 import { Paint, Arrow, IconTile } from '@/components/ui';
 import { products } from '@/content/products';
 import { solutions } from '@/content/solutions';
@@ -23,13 +23,13 @@ export default function Home() {
         <div className="wrap text-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2 text-[13px] shadow-sm"><ShieldCheck size={16} className="text-green-800" /> Row Level Security on every table</span>
           <p className="mt-10 text-[clamp(1.5rem,3vw,2.2rem)] font-medium">The home of the</p>
-          <h1 className="display mt-2 text-[clamp(2.6rem,9.2vw,8.2rem)] leading-[.95]">CONTINUOUS CLOSE</h1>
+          <h1 className="display mt-2 text-[clamp(2.2rem,6.7vw,6.4rem)] leading-[.95]">CONTINUOUS CLOSE</h1>
           <p className="mx-auto mt-8 max-w-2xl text-[clamp(1.1rem,2vw,1.5rem)] leading-8">Finance teams use LedgerOS to close faster, report in real time and move their business forward.</p>
           <Link href="/talk-to-sales" className="btn-purple mt-8 !px-7 !py-3.5">Request a demo</Link>
         </div>
         <div className="wrap relative mt-16">
           <div className="rounded-[28px] bg-beige-300/50 p-3 md:p-4"><div className="rounded-[20px] bg-beige-50 p-3 md:p-6"><DashboardMock /></div></div>
-          <div className="absolute inset-x-0 top-[26%] hidden border-y border-black bg-white md:block"><LogoStrip /></div>
+          <div className="absolute inset-x-0 top-[26%] hidden border-y border-black bg-white md:block"><WordStrip /></div>
         </div>
       </section>
 

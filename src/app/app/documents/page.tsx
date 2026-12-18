@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: 'Documents' };
 export default async function Documents({ searchParams }: { searchParams: Promise<any> }) {
   const sp = await searchParams; const { sb, org, limits } = await getCtx();
   const { data: docs } = await sb.from('documents').select('id, path, name, size, mime, linked_type, created_at').eq('org_id', org.id).order('created_at', { ascending: false });
-  const signed = await Promise.all((docs ?? []).map(async (d: any) => ({ ...d, url: (await sb.storage.from('documents').createSignedUrl(d.path, 300)).data?.signedUrl })));
+  const signed = await Promise.all((docs ?? []).map(async (d: any) => ({ ...d, url: (await sb.storage.from('ledgeros-documents').createSignedUrl(d.path, 300)).data?.signedUrl })));
   return (
     <>
       <Title title="Documents" sub="Private storage for receipts, contracts and statements. Files are visible only to members of this organisation." />

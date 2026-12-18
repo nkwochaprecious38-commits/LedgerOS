@@ -13,7 +13,7 @@ export function Carousel({ title, children, cta }: { title: string; children: Re
         <h2 className="h2 max-w-xl">{title}</h2>
         <div className="flex gap-2">{[-1, 1].map((d) => <button key={d} aria-label={d < 0 ? 'Previous' : 'Next'} onClick={() => go(d)} className="grid h-10 w-10 place-items-center rounded-lg border border-line hover:bg-beige-50">{d < 0 ? <ChevronLeft size={16} /> : <ChevronRight size={16} />}</button>)}</div>
       </div>
-      <div ref={ref} className="no-scrollbar -mx-6 flex snap-x gap-4 overflow-x-auto px-6">{children}</div>
+      <div ref={ref} className="no-scrollbar -mx-6 flex scroll-pl-6 snap-x gap-4 overflow-x-auto px-6">{children}</div>
       {cta && <div className="mt-10 text-center">{cta}</div>}
     </section>
   );

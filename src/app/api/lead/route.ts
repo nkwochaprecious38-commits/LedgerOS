@@ -7,7 +7,7 @@ export async function POST(req: Request) {
   if (!parsed.success) return NextResponse.json({ error: 'Please check the form and try again.' }, { status: 400 });
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL, key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !key) return NextResponse.json({ error: 'Lead capture is not configured.' }, { status: 503 });
-  const sb = createClient(url, key, { auth: { persistSession: false } });
+  const sb = createClient(url, key, { auth: { persistSession: false }, db: { schema: 'ledgeros' } });
   const { error } = await sb.from('leads').insert({ ...parsed.data, company: parsed.data.company || null, size: parsed.data.size || null, message: parsed.data.message || null });
   if (error) { console.error('lead insert failed', error.message); return NextResponse.json({ error: 'We could not save your request. Please email us instead.' }, { status: 502 }); }
   return NextResponse.json({ ok: true });

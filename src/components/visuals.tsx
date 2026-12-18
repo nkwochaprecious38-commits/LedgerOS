@@ -15,20 +15,20 @@ export function DashboardMock({ compact = false }: { compact?: boolean }) {
           </div>
         </div>
       )}
-      <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line md:grid-cols-4">
+      <div className={`grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line ${compact ? '' : 'md:grid-cols-4'}`}>
         <div className="col-span-1 bg-white p-3">
           <div className="text-ink-500">DEC REVENUE</div>
-          <div className="text-xl font-semibold md:text-3xl">$134K</div>
+          <div className={`${compact ? 'text-base' : 'text-xl md:text-3xl'} font-semibold`}>$134K</div>
           <div className="text-green-800">+$3.9K vs Nov</div>
           <div className="mt-2 flex h-10 items-end gap-0.5">{bars.map((b, i) => <div key={i} style={{ height: `${b}%` }} className="flex-1 rounded-sm bg-green-500" />)}</div>
         </div>
         <div className="bg-white p-3">
           <div className="text-ink-500">CASH BALANCE</div>
-          <div className="text-xl font-semibold md:text-3xl">$297K</div>
+          <div className={`${compact ? 'text-base' : 'text-xl md:text-3xl'} font-semibold`}>$297K</div>
           <div className="mx-auto mt-2 grid h-14 w-14 place-items-center rounded-full" style={{ background: 'conic-gradient(#02d170 0 82%, #d8d9ce 82% 94%, #8123ff 94% 100%)' }}><div className="grid h-10 w-10 place-items-center rounded-full bg-white font-semibold">26K</div></div>
         </div>
-        <div className="bg-white p-3"><div className="text-ink-500">OUTSTANDING AR</div><div className="text-lg font-semibold md:text-2xl">$73.2K</div><div className="mt-2 h-1.5 rounded bg-beige-200"><div className="h-1.5 w-3/4 rounded bg-purple-500" /></div><div className="mt-3 text-ink-500">OVERDUE</div><div className="text-lg font-semibold">$7.2K</div></div>
-        <div className="bg-white p-3"><div className="text-ink-500">OUTSTANDING AP</div><div className="text-lg font-semibold md:text-2xl">$46.2K</div><div className="mt-2 h-1.5 rounded bg-beige-200"><div className="h-1.5 w-2/3 rounded bg-purple-500" /></div><div className="mt-3 text-ink-500">DEC CLOSE</div><div className="text-lg font-semibold">31/36</div></div>
+        {!compact && <><div className="bg-white p-3"><div className="text-ink-500">OUTSTANDING AR</div><div className="text-lg font-semibold md:text-2xl">$73.2K</div><div className="mt-2 h-1.5 rounded bg-beige-200"><div className="h-1.5 w-3/4 rounded bg-purple-500" /></div><div className="mt-3 text-ink-500">OVERDUE</div><div className="text-lg font-semibold">$7.2K</div></div>
+        <div className="bg-white p-3"><div className="text-ink-500">OUTSTANDING AP</div><div className="text-lg font-semibold md:text-2xl">$46.2K</div><div className="mt-2 h-1.5 rounded bg-beige-200"><div className="h-1.5 w-2/3 rounded bg-purple-500" /></div><div className="mt-3 text-ink-500">DEC CLOSE</div><div className="text-lg font-semibold">31/36</div></div></>}
       </div>
       {!compact && (
         <div className="mt-6 grid gap-6 md:grid-cols-3">
@@ -43,10 +43,10 @@ export function DashboardMock({ compact = false }: { compact?: boolean }) {
 
 export function AuraReasoning() {
   const Box = ({ k, t, s, c }: { k: string; t: string; s?: string; c?: string }) => (
-    <div className="rounded-xl border border-line bg-white p-3 text-[11px] shadow-sm"><div className={`mb-1 text-[10px] font-semibold ${c ?? 'text-purple-500'}`}>✦ {k}</div><div className="font-medium">{t}</div>{s && <div className="text-ink-500">{s}</div>}</div>
+    <div className="rounded-xl border border-line bg-white p-3 text-[11px] text-black shadow-sm"><div className={`mb-1 text-[10px] font-semibold ${c ?? 'text-purple-500'}`}>✦ {k}</div><div className="font-medium">{t}</div>{s && <div className="text-ink-500">{s}</div>}</div>
   );
   return (
-    <div className="rounded-3xl bg-beige-200 p-4 md:p-6">
+    <div className="rounded-3xl bg-beige-200 p-4 text-black md:p-6">
       <div className="rounded-2xl bg-white p-4 md:p-6">
         <div className="text-[11px] text-ink-500">← Back to Aura</div><div className="mb-4 font-semibold">Reasoning</div>
         <div className="mx-auto max-w-sm"><Box k="INPUT" t="What do we owe Northwind Supply, and how much is past due?" c="text-cyan-700" /></div>
@@ -62,11 +62,11 @@ export function AuraReasoning() {
 export function IntegrationOrbit() {
   const items = integrations.slice(3, 15);
   return (
-    <div className="relative mx-auto aspect-square w-full max-w-md">
+    <div className="relative mx-auto aspect-square w-full max-w-md overflow-hidden">
       {[1, .72, .44].map((s) => <div key={s} className="absolute rounded-full border border-purple-500/30" style={{ inset: `${(1 - s) * 50}%` }} />)}
       <div className="absolute left-1/2 top-1/2 grid h-24 w-24 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-3xl bg-white shadow-lg"><Logo h={52} /></div>
       {items.map((it, i) => {
-        const a = (i / items.length) * Math.PI * 2, r = i % 2 ? 36 : 47;
+        const a = (i / items.length) * Math.PI * 2, r = i % 2 ? 34 : 42;
         return <div key={it.slug} title={it.name} className="absolute grid h-10 w-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-xl text-[13px] font-bold text-white shadow" style={{ left: `${50 + Math.cos(a) * r}%`, top: `${50 + Math.sin(a) * r}%`, background: it.color }}>{it.name[0]}</div>;
       })}
     </div>
@@ -83,6 +83,12 @@ export function LogoStrip() {
       </div>
     </div>
   );
+}
+
+const words = ['General ledger', 'Receivables', 'Payables', 'Bank reconciliation', 'Close checklist', 'Reports', 'Aura AI', 'CSV import', 'Multi-entity', 'Audit trail'];
+export function WordStrip() {
+  const tiles = [...words, ...words];
+  return (<div className="overflow-hidden py-4"><div className="marquee-track items-center gap-14">{tiles.map((w, i) => <span key={i} className="display shrink-0 text-lg" style={{ fontStretch: '115%', fontWeight: 700 }}>{w}</span>)}</div></div>);
 }
 
 export const StatsBand = ({ stats }: { stats: [string, string][] }) => (

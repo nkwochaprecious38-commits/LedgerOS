@@ -8,9 +8,14 @@ export const IconTile = ({ name, color = 'purple' }: { name: string; color?: 'pu
   const cls = { purple: 'bg-purple-100 text-purple-500', green: 'bg-green-100 text-green-800', cyan: 'bg-cyan-100 text-cyan-700', amber: 'bg-amber-100 text-amber-600' }[color];
   return <span className={`grid h-9 w-9 place-items-center rounded-lg ${cls}`}><I size={18} /></span>;
 };
+/** Horizontal lockup built from the supplied logo: mark + wordmark. */
 export const Logo = ({ h = 34 }: { h?: number }) => (
-  // eslint-disable-next-line @next/next/no-img-element
-  <img src="/brand/logo-full.png" alt="LedgerOS" style={{ height: h }} className="w-auto" />
+  <span className="inline-flex items-center" style={{ gap: h * 0.22 }} role="img" aria-label="LedgerOS">
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img src="/brand/logo-mark.png" alt="" style={{ height: h }} className="w-auto" />
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img src="/brand/logo-word.png" alt="" style={{ height: h * 0.42 }} className="w-auto" />
+  </span>
 );
 export const Arrow = () => <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />;
 

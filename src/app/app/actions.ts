@@ -92,7 +92,7 @@ async function storeFile(c: Ctx, file: File, linked?: { type: string; id: string
   if (file.size > 5 * 1024 * 1024) throw new Error('Files must be 5 MB or smaller');
   if (!ALLOWED.includes(file.type)) throw new Error('Allowed file types: PDF, PNG, JPG, CSV, XLSX');
   const safe = file.name.replace(/[^A-Za-z0-9._-]/g, '_').slice(-80); const path = `${c.org.id}/${crypto.randomUUID()}-${safe}`;
-  must(await c.sb.storage.from('documents').upload(path, file, { contentType: file.type }));
+  must(await c.sb.storage.from('ledgeros-documents').upload(path, file, { contentType: file.type }));
   must(await c.sb.from('documents').insert({ org_id: c.org.id, path, name: file.name, size: file.size, mime: file.type, linked_type: linked?.type ?? null, linked_id: linked?.id ?? null, created_by: c.user.id }));
   return path;
 }
@@ -151,7 +151,7 @@ export async function uploadDocument(f: FormData) {
 export async function deleteDocument(f: FormData) {
   await run('/app/documents', 'File deleted', async (c) => {
     const d: any = must(await c.sb.from('documents').select('path').eq('id', str(f, 'id')).single()).data;
-    must(await c.sb.storage.from('documents').remove([d.path])); must(await c.sb.from('documents').delete().eq('id', str(f, 'id')));
+    must(await c.sb.storage.from('ledgeros-documents').remove([d.path])); must(await c.sb.from('documents').delete().eq('id', str(f, 'id')));
   });
 }
 export async function requestIntegration(f: FormData) {
