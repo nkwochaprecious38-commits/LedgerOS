@@ -11,7 +11,7 @@ export const getCtx = cache(async () => {
   let { data: mems } = await sb.from('memberships').select('org_id, role, organizations(id, name, base_currency)').eq('user_id', user.id);
   if (!mems?.length) {
     // Account created before the database trigger existed: bootstrap a workspace.
-    const { error } = await sb.rpc('create_organization', { p_name: 'My Company', p_sample: true });
+    const { error } = await sb.rpc('ensure_workspace', { p_name: 'My Company', p_sample: true });
     if (error) throw new Error('Database is not set up yet. Run supabase/migrations/0001_init.sql. (' + error.message + ')');
     ({ data: mems } = await sb.from('memberships').select('org_id, role, organizations(id, name, base_currency)').eq('user_id', user.id));
   }

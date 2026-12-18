@@ -351,6 +351,17 @@ begin
   return oid;
 end $$;
 
+-- Idempotent first-visit bootstrap: concurrent requests for a new user create exactly one workspace.
+create or replace function ledgeros.ensure_workspace(p_name text default 'My Company', p_sample boolean default true) returns uuid language plpgsql security definer set search_path = ledgeros as $$
+declare oid uuid;
+begin
+  if auth.uid() is null then raise exception 'Not signed in'; end if;
+  perform pg_advisory_xact_lock(hashtextextended(auth.uid()::text, 7));
+  select org_id into oid from memberships where user_id = auth.uid() order by created_at limit 1;
+  if oid is not null then return oid; end if;
+  return ledgeros.create_organization(p_name, p_sample);
+end $$;
+
 -- NOTE: no trigger on auth.users. The app calls ledgeros.create_organization() on a user's first visit,
 -- so other apps sharing this project are unaffected.
 
