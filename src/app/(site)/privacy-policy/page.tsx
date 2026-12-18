@@ -1,0 +1,4 @@
+import type { Metadata } from 'next';
+import { Legal } from '@/components/Prose';
+export const metadata: Metadata = { title: 'Privacy Notice' };
+export default function P() { return <Legal title="Privacy Notice" sections={[['Information we collect','We collect account details you provide (name, email), the financial records you enter into your workspace, and basic usage data needed to operate and secure the service.'],['How we use information','To provide and improve LedgerOS, authenticate you, meter plan usage, process payments through Stripe, and respond to requests.'],['Sharing','We use service providers such as Supabase (database, authentication, storage), Stripe (payments) and Google (Gemini, when you use Aura AI). We do not sell personal information.'],['Your choices','You may request access, correction or deletion of your data by contacting us.'],['Security','Data is stored in PostgreSQL with Row Level Security and transmitted over TLS.']]} />; }

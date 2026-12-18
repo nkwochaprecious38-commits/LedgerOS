@@ -1,0 +1,61 @@
+@import '@fontsource-variable/hanken-grotesk/wght.css';
+@import '@fontsource-variable/archivo/wdth.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { --page-gutter: 24px; }
+html { scroll-behavior: smooth; }
+body { @apply bg-white text-black font-sans antialiased; font-weight: 500; font-size: 16px; }
+::selection { background: #8123ff; color: #fff; }
+
+/* Display type: Archivo Expanded stands in for the reference's wide grotesk */
+.display { font-family: 'Archivo Variable', Arial, sans-serif; font-stretch: 125%; font-weight: 800; letter-spacing: -0.02em; }
+.h-title { font-family: 'Archivo Variable', Arial, sans-serif; font-stretch: 112%; font-weight: 600; letter-spacing: -0.75px; line-height: 1; }
+.h1 { @apply h-title; font-size: clamp(2.6rem, 5.2vw, 4.188rem); line-height: 1.02; letter-spacing: -1.25px; }
+.h2 { @apply h-title; font-size: clamp(2rem, 3.9vw, 3.5rem); }
+.h3 { @apply h-title; font-size: clamp(1.6rem, 2.8vw, 2.5rem); letter-spacing: -.5px; }
+.lede { font-size: 18px; line-height: 28px; font-weight: 400; }
+.wrap { @apply mx-auto w-full max-w-page px-6; }
+.eyebrow { @apply text-[12px] font-medium text-ink-500; letter-spacing: .02em; }
+
+.btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-[15px] font-medium transition-all duration-200 whitespace-nowrap; }
+.btn-purple { @apply btn bg-purple-500 text-white hover:bg-purple-800; }
+.btn-black { @apply btn bg-black text-white hover:bg-ink-700; }
+.btn-white { @apply btn bg-white text-black hover:bg-beige-200; }
+.btn-ghost { @apply btn bg-transparent text-black hover:bg-black/5; }
+.btn-outline { @apply btn border border-line bg-white hover:bg-beige-50; }
+.pill { @apply inline-flex items-center rounded-full bg-purple-100 px-2.5 py-1 text-[11px] font-medium text-purple-800; }
+.card { @apply rounded-3xl border border-line bg-white; }
+.field { @apply w-full rounded-xl border border-line bg-white px-4 py-3 text-[15px] outline-none transition focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20; }
+.label { @apply mb-1.5 block text-[13px] font-medium text-ink-700; }
+
+/* Painted abstract textures (CSS recreation of the reference's brushed backgrounds) */
+.paint-purple { background:
+  radial-gradient(120% 80% at 10% 0%, #d6c8ff 0%, transparent 45%),
+  radial-gradient(90% 70% at 90% 20%, #8123ff 0%, transparent 55%),
+  radial-gradient(80% 90% at 30% 100%, #330269 0%, transparent 60%),
+  conic-gradient(from 210deg at 60% 50%, #572798, #bcb2ff, #8123ff, #330269, #572798); position: relative; overflow: hidden; }
+.paint-green { background:
+  radial-gradient(120% 80% at 10% 0%, #80edba 0%, transparent 45%),
+  radial-gradient(90% 70% at 90% 20%, #02d170 0%, transparent 55%),
+  radial-gradient(80% 90% at 30% 100%, #00361f 0%, transparent 60%),
+  conic-gradient(from 160deg at 40% 50%, #077442, #80edba, #02d170, #00361f, #077442); position: relative; overflow: hidden; }
+.paint-cyan { background:
+  radial-gradient(120% 80% at 10% 0%, #dff4ff 0%, transparent 45%),
+  radial-gradient(90% 70% at 90% 20%, #52bbe2 0%, transparent 55%),
+  radial-gradient(80% 90% at 30% 100%, #06344b 0%, transparent 60%),
+  conic-gradient(from 100deg at 50% 50%, #0076a5, #7ddeff, #52bbe2, #06344b, #0076a5); position: relative; overflow: hidden; }
+.paint-amber { background:
+  radial-gradient(120% 80% at 10% 0%, #ffedd3 0%, transparent 45%),
+  radial-gradient(90% 70% at 90% 20%, #fe7539 0%, transparent 55%),
+  radial-gradient(80% 90% at 30% 100%, #461404 0%, transparent 60%),
+  conic-gradient(from 20deg at 50% 50%, #ff5d00, #ffb387, #fe7539, #461404, #ff5d00); position: relative; overflow: hidden; }
+.paint-purple::after,.paint-green::after,.paint-cyan::after,.paint-amber::after { content:''; position:absolute; inset:0; mix-blend-mode: overlay; opacity:.55; pointer-events:none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='400'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.004 0.03' numOctaves='4' seed='3'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.6 -0.35'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>"); background-size: cover; }
+
+.marquee-track { display:flex; width:max-content; animation: marquee 40s linear infinite; }
+.no-scrollbar::-webkit-scrollbar { display:none; } .no-scrollbar { scrollbar-width:none; }
+.reveal { animation: fadeUp .6s ease both; }
+details > summary { list-style: none; } details > summary::-webkit-details-marker { display:none; }
+details[open] .chev { transform: rotate(180deg); }
