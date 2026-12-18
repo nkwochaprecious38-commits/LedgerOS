@@ -8,12 +8,14 @@ export const getCtx = cache(async () => {
   const sb = await supabaseServer();
   const { data: { user } } = await sb.auth.getUser();
   if (!user) redirect('/login');
-  let { data: mems } = await sb.from('memberships').select('org_id, role, organizations(id, name, base_currency)').eq('user_id', user.id);
+  const load = () => sb.from('memberships').select('org_id, role, organizations(id, name, base_currency)').eq('user_id', user.id);
+  let { data: mems } = await load();
   if (!mems?.length) {
-    // Account created before the database trigger existed: bootstrap a workspace.
+    // First visit: create the workspace once (ensure_workspace is idempotent and serialised per user).
     const { error } = await sb.rpc('ensure_workspace', { p_name: 'My Company', p_sample: true });
     if (error) throw new Error('Database is not set up yet. Run supabase/migrations/0001_init.sql. (' + error.message + ')');
-    ({ data: mems } = await sb.from('memberships').select('org_id, role, organizations(id, name, base_currency)').eq('user_id', user.id));
+    for (let i = 0; i < 4 && !mems?.length; i++) { if (i) await new Promise((r) => setTimeout(r, 400)); ({ data: mems } = await load()); }
+    if (!mems?.length) throw new Error('Your workspace was created but could not be loaded yet. Please refresh.');
   }
   const orgs = (mems ?? []).map((m: any) => ({ id: m.org_id as string, name: m.organizations?.name as string, currency: (m.organizations?.base_currency ?? 'USD') as string, role: m.role as string }));
   const { data: profile } = await sb.from('profiles').select('*').eq('id', user.id).maybeSingle();
