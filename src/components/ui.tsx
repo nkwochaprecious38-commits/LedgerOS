@@ -28,7 +28,7 @@ export const CtaBlock = ({ title = 'ACCOUNT FOR WHAT\u2019S NEXT', sub = 'See ho
     <div className="rounded-[28px] bg-purple-500 p-6 text-white md:p-12">
       <h2 className="display text-[clamp(2.4rem,7.4vw,6.2rem)] leading-[.92]">{title.split(' ').reduce<string[]>((acc, w, i, a) => { if (i === Math.ceil(a.length / 2)) acc.push('\n'); acc.push(w); return acc; }, []).join(' ').split('\n').map((l, i) => <span key={i} className="block">{l.trim()}</span>)}</h2>
       <p className="mt-8 text-xl">{sub}</p>
-      <Link href="/talk-to-sales" className="btn-black mt-8">Request a demo</Link>
+      <Link href="/signup" className="btn-black mt-8">Start free trial</Link>
     </div>
   </section>
 );
@@ -78,7 +78,7 @@ export const PageHero = ({ eyebrow, title, sub, children, cta = true, art }: { e
         {eyebrow && <div className="eyebrow mb-4">{eyebrow}</div>}
         <h1 className="h1">{title}</h1>
         {sub && <p className="mt-6 max-w-xl text-[17px] leading-7 text-ink-700">{sub}</p>}
-        {cta && <div className="mt-8 flex flex-wrap gap-3"><Link href="/talk-to-sales" className="btn-purple">Request a demo</Link>{children}</div>}
+        {cta && <div className="mt-8 flex flex-wrap gap-3"><Link href="/signup" className="btn-purple">Start free trial</Link>{children}</div>}
       </div>
       {art && <div>{art}</div>}
     </div>

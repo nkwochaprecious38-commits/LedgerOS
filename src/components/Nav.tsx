@@ -65,7 +65,7 @@ export default function Nav() {
           )}
         </nav>
         <div className="ml-auto flex items-center gap-2 rounded-2xl border border-line bg-white p-2 lg:ml-0">
-          <Link href="/talk-to-sales" className="btn-purple hidden !px-4 !py-2.5 sm:inline-flex">Request a demo</Link>
+          <Link href="/signup" className="btn-purple hidden !px-4 !py-2.5 sm:inline-flex">Start free trial</Link>
           <button aria-label="Menu" className="grid h-10 w-10 place-items-center lg:hidden" onClick={() => setMobile(!mobile)}>{mobile ? <X /> : <Menu />}</button>
         </div>
       </div>
@@ -78,7 +78,7 @@ export default function Nav() {
             </div>
           ))}
           {[['/customers', 'Customers'], ['/pricing', 'Pricing'], ['/login', 'Log in']].map(([h, l]) => <Link key={h} href={h} onClick={() => setMobile(false)} className="block border-b border-line py-3.5 text-[16px]">{l}</Link>)}
-          <Link href="/talk-to-sales" onClick={() => setMobile(false)} className="btn-purple mt-4 w-full">Request a demo</Link>
+          <Link href="/signup" onClick={() => setMobile(false)} className="btn-purple mt-4 w-full">Start free trial</Link>
         </div>
       )}
     </header>

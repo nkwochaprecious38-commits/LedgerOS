@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-export default function LeadForm({ kind = 'demo', cta = 'Request a demo', extra = false }: { kind?: string; cta?: string; extra?: boolean }) {
+export default function LeadForm({ kind = 'sales', cta = 'Send message', extra = false }: { kind?: string; cta?: string; extra?: boolean }) {
   const [state, setState] = useState<'idle' | 'busy' | 'ok' | 'err'>('idle'); const [msg, setMsg] = useState('');
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault(); setState('busy');

@@ -25,7 +25,7 @@ export default function Home() {
           <p className="mt-10 text-[clamp(1.5rem,3vw,2.2rem)] font-medium">The home of the</p>
           <h1 className="display mt-2 text-[clamp(2.2rem,6.7vw,6.4rem)] leading-[.95]">CONTINUOUS CLOSE</h1>
           <p className="mx-auto mt-8 max-w-2xl text-[clamp(1.1rem,2vw,1.5rem)] leading-8">Finance teams use LedgerOS to close faster, report in real time and move their business forward.</p>
-          <Link href="/talk-to-sales" className="btn-purple mt-8 !px-7 !py-3.5">Request a demo</Link>
+          <Link href="/signup" className="btn-purple mt-8 !px-7 !py-3.5">Start free trial</Link>
         </div>
         <div className="wrap relative mt-16">
           <div className="rounded-[28px] bg-beige-300/50 p-3 md:p-4"><div className="rounded-[20px] bg-beige-50 p-3 md:p-6"><DashboardMock /></div></div>
